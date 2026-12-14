@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pra Ketlyn</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#fbf7ec;--tinta:#1d2b53;--verm:#c8243c;--lenco:#f4c430;--mato:#263d2c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.65;overflow-x:hidden}
+body.fechado{overflow:hidden;height:100vh}
+section{padding:64px 20px;position:relative}
+.meio{max-width:640px;margin:0 auto}
+h1,h2,h3,.mao{font-family:Caveat,cursive;line-height:1.1}
+h2{font-size:2.8rem;margin-bottom:20px}
+p{margin-bottom:14px}
+button{font:800 1rem Nunito,system-ui,sans-serif;cursor:pointer;border:2px solid var(--tinta);background:#fff;color:var(--tinta);padding:13px 24px;border-radius:8px;box-shadow:4px 4px 0 var(--tinta)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+
+#capa{position:fixed;inset:0;z-index:50;background:var(--mato);color:var(--papel);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#capa.sai{transform:translateY(-105%)}
+#capa h1{font-size:4rem;margin:24px 0 6px}
+#capa button{margin-top:26px;border-color:#000;box-shadow:4px 4px 0 #000}
+.lenco{width:150px;height:110px}
+
+.topo{text-align:center;padding-top:80px}
+.topo h1{font-size:clamp(3.6rem,15vw,7rem);color:var(--verm)}
+.carimbo{display:inline-block;border:3px double var(--verm);color:var(--verm);padding:4px 16px;transform:rotate(-4deg);font-weight:800;margin-top:12px}
+
+.pol{background:#fff;padding:12px 12px 8px;box-shadow:0 8px 22px #1d2b5330;position:relative;width:min(100%,330px);margin:34px auto;transform:rotate(-2.5deg)}
+.pol:nth-of-type(even){transform:rotate(2.5deg)}
+.pol::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:28px;margin-left:-48px;background:#f4c43099;transform:rotate(-3deg)}
+.pol img{width:100%;height:auto;display:block;background:#ddd}
+.pol figcaption{font:500 1.6rem Caveat,cursive;text-align:center;padding-top:6px}
+.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:880px;margin:0 auto;column-gap:28px;align-items:start}
+
+.caderno{background:repeating-linear-gradient(#fff 0 33px,#bcd0ee 33px 34px);padding:34px 22px 34px 48px;box-shadow:0 8px 24px #1d2b5325;position:relative;font:500 1.55rem/34px Caveat,cursive}
+.caderno::before{content:"";position:absolute;left:34px;top:0;bottom:0;border-left:2px solid #e48a93}
+.caderno p{margin-bottom:34px}.caderno p:last-child{margin:0;text-align:right}
+
+.verde{background:var(--mato);color:var(--papel)}
+.amarelo{background:var(--lenco)}
+.trilha{border-left:4px dashed currentColor;padding-left:26px;list-style:none}
+.trilha li{margin-bottom:42px;position:relative}
+.trilha li::before{content:"";position:absolute;left:-37px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--lenco);border:3px solid var(--mato)}
+.trilha h3{font-size:2.1rem;color:var(--lenco)}
+
+.contador{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0;text-align:center}
+.contador div{background:#fff;border:2px solid var(--tinta);border-radius:8px;padding:12px 2px;box-shadow:3px 3px 0 var(--tinta)}
+.contador b{display:block;font:700 2.4rem Caveat,cursive;font-variant-numeric:tabular-nums}
+.contador span{font-size:.75rem}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;background:#fff;padding:14px;box-shadow:0 8px 22px #1d2b5325;font-weight:600}
+.cal span{padding:8px 0}.cal .d{color:var(--verm);font-weight:800}
+.cal .dia{position:relative;color:var(--verm);font-weight:800}
+.cal .dia::after{content:"";position:absolute;inset:0 4px;border:3px solid var(--verm);border-radius:50%;transform:rotate(-12deg)}
+
+.letra{display:flex;gap:16px;align-items:baseline;border-bottom:2px dashed #1d2b5340;padding:12px 0}
+.letra b{font:700 3.2rem/1 Caveat,cursive;color:var(--verm);width:42px;flex:none;text-align:center}
+
+details{background:#fff;border:2px solid var(--tinta);border-radius:8px;margin-bottom:14px;padding:14px 18px;color:var(--tinta)}
+summary{cursor:pointer;font:700 1.7rem Caveat,cursive}
+details p{margin:10px 0 0}
+
+
+
+.fim{text-align:center;min-height:80vh}
+#botoes{display:flex;gap:18px;justify-content:center;margin-top:30px;min-height:70px;align-items:flex-start}
+#sim{background:var(--verm);color:#fff;transition:transform .3s}
+#nao{transition:transform .2s}
+#festa{display:none}
+.cai{position:fixed;top:-30px;width:12px;height:18px;z-index:40;pointer-events:none;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important;scroll-behavior:auto!important}}
+
+/* tema: noite, botões, babado e laço */
+:root{--papel:#fbf0fa;--tinta:#2a1f5c;--verm:#a3278f;--lenco:#f4c430;--mato:#1b1640}
+.verde,#capa{background-color:var(--mato);background-image:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#f4c430 1.5px,transparent 2.5px);background-size:67px 71px,113px 127px;background-position:0 0,30px 50px}
+.amarelo{background:#dcc8f4}
+.verde .trilha h3{color:var(--lenco)}
+.verde::before,.verde::after,.amarelo::before,.amarelo::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 12px 0,var(--papel) 12px,transparent 13px) 0 0/24px 14px repeat-x}
+.verde::before,.amarelo::before{top:0}
+.verde::after,.amarelo::after{bottom:0;transform:scaleY(-1)}
+.trilha li::before{width:22px;height:22px;left:-39px;background:radial-gradient(circle at 35% 35%,var(--mato) 2px,transparent 2.5px),radial-gradient(circle at 65% 35%,var(--mato) 2px,transparent 2.5px),radial-gradient(circle at 35% 65%,var(--mato) 2px,transparent 2.5px),radial-gradient(circle at 65% 65%,var(--mato) 2px,transparent 2.5px),var(--lenco)}
+.pol{border-radius:6px;outline:2px dashed #c58ad8;outline-offset:5px;box-shadow:0 0 0 11px #fff,0 12px 28px #2a1f5c40;margin:44px auto}
+.pol::before{content:"🎀";background:none;font-size:2.6rem;width:60px;margin-left:-30px;top:-36px;height:auto;text-align:center;transform:none}
+h2::after{content:"";display:block;width:150px;height:14px;margin-top:8px;background:radial-gradient(circle,var(--lenco) 6px,transparent 7px) 0 0/30px 14px}
+.fim h2::after,.album+h2::after{margin-inline:auto}
+button{border-radius:30px}
+details{border-radius:18px;border:2px dashed #c58ad8}
+
+/* mais botões, renda e babado */
+body{background-image:radial-gradient(circle,#e3b8ee55 4px,transparent 5px);background-size:34px 34px}
+.botao{position:absolute;width:var(--t,34px);height:var(--t,34px);border-radius:50%;background:radial-gradient(circle at 38% 38%,#1b1640 7%,transparent 9%),radial-gradient(circle at 62% 38%,#1b1640 7%,transparent 9%),radial-gradient(circle at 38% 62%,#1b1640 7%,transparent 9%),radial-gradient(circle at 62% 62%,#1b1640 7%,transparent 9%),var(--c,#f4c430);box-shadow:inset 0 0 0 4px #0000002e,0 3px 6px #0004;pointer-events:none;z-index:2;animation:gira 14s ease-in-out infinite alternate}
+@keyframes gira{to{transform:rotate(60deg)}}
+.lua{position:absolute;top:26px;right:28px;width:60px;height:60px;border-radius:50%;box-shadow:-16px 8px 0 #fbe9a6}
+.babado{height:34px;background:radial-gradient(circle at 17px 0,#e9a8d0 17px,#fff 18px 21px,transparent 22px) 0 0/34px 34px repeat-x;margin-bottom:-34px;position:relative;z-index:3}
+.fita{display:inline-block;background:#e9a8d0;color:#2a1f5c;padding:4px 30px;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%);font:700 1.6rem Caveat,cursive}
+.topo h1{text-shadow:3px 3px 0 #fff,6px 6px 0 #e9a8d0}
+.pol{background:#fff}
+.pol::after{content:"";position:absolute;right:-22px;bottom:-20px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff 8%,transparent 10%),radial-gradient(circle at 62% 38%,#fff 8%,transparent 10%),radial-gradient(circle at 38% 62%,#fff 8%,transparent 10%),radial-gradient(circle at 62% 62%,#fff 8%,transparent 10%),#7b5cc4;box-shadow:inset 0 0 0 4px #0000002e,0 3px 6px #0004}
+button{background-color:#fff;outline:2px dashed #c58ad8;outline-offset:4px}
+.caderno,.cal{border:8px solid #fff;outline:3px dotted #c58ad8}
+</style>
+</head>
+<body class="fechado">
+
+<div id="capa">
+  <i class="lua" aria-hidden="true"></i><i class="botao" aria-hidden="true" style="left:9%;top:12%;--c:#e9a8d0;--t:46px"></i><i class="botao" aria-hidden="true" style="right:12%;top:30%;--c:#7b5cc4;--t:30px"></i><i class="botao" aria-hidden="true" style="left:14%;bottom:18%;--c:#f4c430;--t:38px"></i><i class="botao" aria-hidden="true" style="right:9%;bottom:10%;--c:#e9a8d0;--t:54px"></i>
+  <svg class="laco" viewBox="0 0 150 100" aria-hidden="true"><g fill="#e9a8d0" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"><path d="M70 42 C40 0 4 6 12 42 C4 78 40 84 70 52Z"/><path d="M80 42 C110 0 146 6 138 42 C146 78 110 84 80 52Z"/><path d="M68 56 L44 96 L58 90 L66 99 L78 58Z"/><path d="M82 56 L106 96 L92 90 L84 99 L72 58Z"/></g><circle cx="75" cy="47" r="15" fill="#f4c430"/><g fill="#1b1640"><circle cx="70" cy="42" r="2.5"/><circle cx="80" cy="42" r="2.5"/><circle cx="70" cy="52" r="2.5"/><circle cx="80" cy="52" r="2.5"/></g></svg>
+  <h1>Ketlyn,</h1>
+  <p>fiz uma coisa pra você.</p>
+  <button onclick="abrir()">Abrir</button>
+</div>
+
+<section class="topo"><i class="botao" aria-hidden="true" style="left:6%;top:30px;--c:#7b5cc4;--t:38px"></i><i class="botao" aria-hidden="true" style="right:7%;top:90px;--c:#f4c430;--t:28px"></i>
+  <div class="meio">
+    <span class="fita">pra minha namorada</span>
+    <h1>Ketlyn Yasmin</h1>
+    <p>de Freitas Ferreira</p>
+    <span class="carimbo">JUNTOS DESDE 22.03.2026</span>
+    <figure class="pol"><img src="img/parque.jpeg" alt="Nós dois no parque"><figcaption>Aquele dia naquele parque</figcaption></figure>
+    <p class="mao" style="font-size:1.6rem">desce aí, tem bastante coisa ↓</p>
+  </div>
+</section>
+
+<div class="babado" aria-hidden="true"></div>
+<section class="verde">
+  <div class="meio">
+    <h2>Como começou</h2>
+    <ol class="trilha">
+      <li><h3>Nos Desbravadores</h3><p>Foi lá que a gente se conheceu. Lenço no pescoço, uniforme de gala, e eu sem fazer IDEIA doq me aguardava.</p></li>
+      <li><h3>O segredo mais mal guardado</h3><p>Você gostava de mim escondido. Todas as meninas do clube sabiam. Todas. Menos eu. incluindo meus pais</p></li>
+      <li><h3>E ainda piorou</h3><p>Aí elas começaram a gostar de mim também. E eu ansioso pra saber depois do clube se meu farm afk tinha funcionado kakakakak</p></li>
+      <li><h3>Cada um pro seu lado</h3><p>A gente saiu dos Desbravadores, e parecia que a história tinha parado ali.</p></li>
+      <li><h3>Dois anos depois</h3><p>Você entrou na mesma escola que eu. De repente você estava ali de novo (ainda mais gostosa que antes).</p></li>
+      <li><h3>Um stories</h3><p>Respondi um stories seu no Insta. A conversa começou e não parou mais.</p></li>
+      <li><h3>O fora que não era fora</h3><p>Dei em cima de você e, você me deu um fora. Não era. Ainda bem.</p></li>
+      <li><h3>Só dois dias depois</h3><p>Aniversário do Mega. Saí da festa às 23h e fui pro ponto de ônibus do lado da sua casa. Naquele dia você me beijou.</p></li>
+      <li><h3>E aí a gente começou a namorar</h3><p>18 de março de 2026. Melhor resposta de stories da minha vida.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="meio">
+    <h2>O dia que eu circulei</h2>
+    <p class="mao" style="font-size:1.8rem">março de 2026</p>
+    <div class="cal" id="cal"></div>
+  </div>
+</section>
+
+<div class="babado" aria-hidden="true"></div>
+<section class="amarelo">
+  <div class="meio">
+    <h2>Já faz</h2>
+    <div class="contador">
+      <div><b id="cd">0</b><span>dias</span></div><div><b id="ch">0</b><span>horas</span></div>
+      <div><b id="cm">0</b><span>minutos</span></div><div><b id="cs">0</b><span>segundos</span></div>
+    </div>
+    <p id="prox" class="mao" style="font-size:1.8rem"></p>
+  </div>
+</section>
+
+<section>
+  <div class="meio">
+    <h2>Uma carta</h2>
+    <div class="caderno">
+      <p>Mor,</p>
+      <p>você gostou de mim um tempão em segredo e eu nem percebi. Todo mundo sabia, menos o mais interessado. Desculpa a demora.</p>
+      <p>Ainda bem que a vida deu outra chance, e que dessa vez eu respondi aquele stories.</p>
+      <p>Eu não sei falar isso pra vc todo dia, então fiz esse site, pra você abrir quando quiser lembrar que eu gosto muito de você.</p>
+      <p>Te amo.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 style="text-align:center">Nosso álbum</h2>
+  <div class="album">
+    <figure class="pol"><img src="img/maquiagem.jpeg" alt="o dia que você me maquiou no acampamento"><figcaption>o dia que você me maquiou no acampamento</figcaption></figure>
+    <figure class="pol"><img src="img/stories.jpeg" alt="o stories do "fora" (que não era)"><figcaption>o stories do "fora" (que não era)</figcaption></figure>
+    <figure class="pol"><img src="img/primeira-foto.jpeg" alt="nossa primeira foto juntos"><figcaption>nossa primeira foto juntos</figcaption></figure>
+    <figure class="pol"><img src="img/minha-casa.jpeg" alt="primeira vez que você foi lá em casa"><figcaption>primeira vez que você foi lá em casa</figcaption></figure>
+    <figure class="pol"><img src="img/sua-casa.jpeg" alt="primeira vez que eu fui na sua"><figcaption>primeira vez que eu fui na sua</figcaption></figure>
+    <figure class="pol"><img src="img/aniversario.jpeg" alt="o seu aniversário"><figcaption>o seu aniversário</figcaption></figure>
+    <figure class="pol"><img src="img/chao-da-sala.jpeg" alt="você deitada no chão da sala"><figcaption>você, plena, no chão da sala</figcaption></figure>
+    <figure class="pol"><img src="img/Delicia.jpeg" alt="você toda delicia de pijama"><figcaption>você toda delicia de pijama</figcaption></figure>
+    <figure class="pol"><img src="img/beijo.jpeg" alt="e esse beijo"><figcaption>e esse beijo</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="meio">
+    <h2>O texto que você me fez</h2>
+    <p>No meu aniversário você escreveu isso. Guardei.</p>
+    <figure class="pol"><img src="img/texto.jpeg" alt="li mais de uma vez"><figcaption>li mais de uma vez</figcaption></figure>
+    <p class="mao" style="font-size:1.8rem">Eu também não quero que seja só um caso de adolescência.</p>
+  </div>
+</section>
+
+<div class="babado" aria-hidden="true"></div>
+<section class="amarelo">
+  <div class="meio">
+    <h2>Seu nome</h2>
+    <div class="letra"><b>K</b><span>Kkkk, porque rir com você é uma das melhores coisas.</span></div>
+    <div class="letra"><b>E</b><span>Esperou por mim, mesmo eu não sabendo de nada.</span></div>
+    <div class="letra"><b>T</b><span>Tempo nenhum nos separou.</span></div>
+    <div class="letra"><b>L</b><span>Linda, e nem precisa se esforçar.</span></div>
+    <div class="letra"><b>Y</b><span>Yasmin, seu segundo nome, que eu também acho lindo.</span></div>
+    <div class="letra"><b>N</b><span>Naquele ponto de ônibus, foi você quem teve coragem afffffff.</span></div>
+  </div>
+</section>
+
+<div class="babado" aria-hidden="true"></div>
+<section class="verde">
+  <div class="meio">
+    <h2>Abra quando...</h2>
+    <details><summary>estiver triste</summary><p>Você não precisa fingir que tá tudo bem comigo. Me chama. Eu posso não saber o que dizer, mas fico com você.</p></details>
+    <details><summary>estiver com saudade</summary><p>Me manda mensagem agora. Pode ser só um "oi". Foi assim que a gente começou.</p></details>
+    <details><summary>estiver brava comigo</summary><p>Tá, talvez eu tenha vacilado. Respira, me fala o que foi, e eu escuto rs</p></details>
+    <details><summary>achar que eu não ligo</summary><p>Eu fiz um site inteiro. Com botão que foge. Pensa BEM.</p></details>
+    <details><summary>não conseguir dormir</summary><p>Imagina daqui uns anos quando a gente morar junto em como a vida vai ser muito melhor, boa noite mor..</p></details>
+  </div>
+</section>
+
+<section class="fim"><i class="botao" aria-hidden="true" style="left:8%;top:40px;--c:#e9a8d0;--t:42px"></i><i class="botao" aria-hidden="true" style="right:9%;top:120px;--c:#f4c430;--t:32px"></i>
+  <div class="meio">
+    <h2>Última pergunta</h2>
+    <p class="mao" style="font-size:2.2rem">Quer continuar sendo minha namorada?</p>
+    <div id="botoes"><button id="sim">Sim</button><button id="nao">Não</button></div>
+    <div id="festa">
+      <h2 style="color:var(--verm)">Eu sabia!</h2>
+      <p>Agora tira um print e me manda. Te amo, vida.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const INICIO = new Date("2026-03-22T00:00:00-03:00");
+const $ = id => document.getElementById(id);
+const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function abrir(){ $("capa").classList.add("sai"); document.body.classList.remove("fechado"); setTimeout(()=>$("capa").remove(), 1000); }
+
+// calendário de março/2026 (dia 1 cai num domingo)
+"DSTQQSS".split("").forEach(d => $("cal").insertAdjacentHTML("beforeend", `<span class="d">${d}</span>`));
+for(let i=1;i<=31;i++) $("cal").insertAdjacentHTML("beforeend", `<span${i===22?' class="dia"':''}>${i}</span>`);
+
+function contar(){
+  const agora = new Date(), t = Math.max(0, Math.floor((agora - INICIO)/1000));
+  $("cd").textContent = Math.floor(t/86400);
+  $("ch").textContent = Math.floor(t/3600)%24;
+  $("cm").textContent = Math.floor(t/60)%60;
+  $("cs").textContent = t%60;
+  // próximo mesversário
+  const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+  let alvo = new Date(hoje.getFullYear(), hoje.getMonth(), 22);
+  if(alvo < hoje) alvo.setMonth(alvo.getMonth()+1);
+  const meses = (alvo.getFullYear()-2026)*12 + alvo.getMonth()-2;
+  const nome = meses%12===0 ? `${meses/12} ano${meses>12?"s":""}` : `${meses} meses`;
+  const falta = Math.round((alvo-hoje)/864e5);
+  $("prox").textContent = falta===0 ? `Hoje a gente faz ${nome}!` : `Falta${falta>1?"m":""} ${falta} dia${falta>1?"s":""} pra gente fazer ${nome}.`;
+}
+contar(); setInterval(contar, 1000);
+
+let fugas = 0;
+const falas = ["Não?","Tem certeza?","Pensa melhor","Errou o botão","Quase!","Desisto, clica no sim"];
+function fugir(e){
+  e.preventDefault();
+  fugas++;
+  $("nao").textContent = falas[Math.min(fugas, falas.length-1)];
+  if(fugas >= falas.length-1){ $("nao").style.transform = ""; return; }
+  const x = (fugas%2 ? 1 : -1) * Math.random()*60, y = 40 + Math.random()*90;
+  $("nao").style.transform = `translate(${x}px,${y}px)`;
+  $("sim").style.transform = `scale(${1+fugas*.1})`;
+}
+$("nao").addEventListener("pointerenter", e => { if(e.pointerType==="mouse" && fugas < falas.length-1) fugir(e); });
+$("nao").onclick = e => fugas < falas.length-1 ? fugir(e) : $("sim").click();
+
+$("sim").onclick = () => {
+  $("botoes").style.display = "none"; $("festa").style.display = "block";
+  if(calma) return;
+  for(let i=0;i<90;i++){
+    const c = document.createElement("i");
+    c.className = "cai";
+    c.style.left = Math.random()*100+"vw";
+    c.style.background = ["#e9a8d0","#f4c430","#7b5cc4","#2a1f5c"][i%4];
+    c.style.animationDuration = 2+Math.random()*3+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 5200);
+  }
+};
+</script>
+</body>
+</html>
